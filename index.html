@@ -1,0 +1,2449 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>MY — スマホ向けTo-Do＆カレンダー</title>
+  <!-- サイト用ファビコン＆Apple用ホーム画面アイコン -->
+  <link id="faviconSvgLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='36' height='34' rx='7' fill='none' stroke='%23FFFFFF' stroke-width='3.5'/%3E%3Cline x1='23' y1='11' x2='23' y2='20' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='41' y1='11' x2='41' y2='20' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='14' y1='26' x2='50' y2='26' stroke='%23FFFFFF' stroke-width='3'/%3E%3Cpath d='M25 38l5 5 10-11' fill='none' stroke='%2334D399' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link id="appleTouchIconLink" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23111111'/%3E%3Crect x='38' y='44' width='104' height='96' rx='18' fill='none' stroke='%23FFFFFF' stroke-width='9'/%3E%3Cline x1='64' y1='30' x2='64' y2='54' stroke='%23FFFFFF' stroke-width='9' stroke-linecap='round'/%3E%3Cline x1='116' y1='30' x2='116' y2='54' stroke='%23FFFFFF' stroke-width='9' stroke-linecap='round'/%3E%3Cline x1='38' y1='72' x2='142' y2='72' stroke='%23FFFFFF' stroke-width='9'/%3E%3Cpath d='M68 106l15 15 31-31' fill='none' stroke='%2334D399' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link id="appleTouchIconPrecomposedLink" rel="apple-touch-icon-precomposed" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23111111'/%3E%3Crect x='38' y='44' width='104' height='96' rx='18' fill='none' stroke='%23FFFFFF' stroke-width='9'/%3E%3Cline x1='64' y1='30' x2='64' y2='54' stroke='%23FFFFFF' stroke-width='9' stroke-linecap='round'/%3E%3Cline x1='116' y1='30' x2='116' y2='54' stroke='%23FFFFFF' stroke-width='9' stroke-linecap='round'/%3E%3Cline x1='38' y1='72' x2='142' y2='72' stroke='%23FFFFFF' stroke-width='9'/%3E%3Cpath d='M68 106l15 15 31-31' fill='none' stroke='%2334D399' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MY">
+  <script>
+    // iOS Safariの「ホーム画面に追加」で確実に認識されるよう、head解析時に同期的に180x180 PNGデータURIを生成・設定
+    (function () {
+      try {
+        var canvas = document.createElement('canvas');
+        canvas.width = 180;
+        canvas.height = 180;
+        var ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        ctx.fillStyle = '#111111';
+        ctx.fillRect(0, 0, 180, 180);
+
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 9;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        var rx = 38, ry = 44, rw = 104, rh = 96, rad = 18;
+        ctx.beginPath();
+        ctx.moveTo(rx + rad, ry);
+        ctx.lineTo(rx + rw - rad, ry);
+        ctx.quadraticCurveTo(rx + rw, ry, rx + rw, ry + rad);
+        ctx.lineTo(rx + rw, ry + rh - rad);
+        ctx.quadraticCurveTo(rx + rw, ry + rh, rx + rw - rad, ry + rh);
+        ctx.lineTo(rx + rad, ry + rh);
+        ctx.quadraticCurveTo(rx, ry + rh, rx, ry + rh - rad);
+        ctx.lineTo(rx, ry + rad);
+        ctx.quadraticCurveTo(rx, ry, rx + rad, ry);
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(64, 30);
+        ctx.lineTo(64, 54);
+        ctx.moveTo(116, 30);
+        ctx.lineTo(116, 54);
+        ctx.moveTo(38, 72);
+        ctx.lineTo(142, 72);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#34D399';
+        ctx.lineWidth = 11;
+        ctx.beginPath();
+        ctx.moveTo(68, 106);
+        ctx.lineTo(83, 121);
+        ctx.lineTo(114, 90);
+        ctx.stroke();
+
+        var pngDataUrl = canvas.toDataURL('image/png');
+        if (pngDataUrl && pngDataUrl.indexOf('data:image/png') === 0) {
+          var l1 = document.getElementById('appleTouchIconLink');
+          var l2 = document.getElementById('appleTouchIconPrecomposedLink');
+          if (l1) l1.setAttribute('href', pngDataUrl);
+          if (l2) l2.setAttribute('href', pngDataUrl);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
+          },
+          colors: {
+            ink: {
+              900: '#111111',
+              800: '#222222',
+              600: '#555555',
+              400: '#8E8E93',
+              200: '#E5E5EA',
+              100: '#F2F2F7',
+              50: '#FAFAFC',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* モバイル操作最適化とカスタムスクロールバー */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overscroll-behavior-y: none;
+    }
+    .app-shell {
+      height: 100dvh;
+    }
+    @media (min-width: 640px) {
+      .app-shell {
+        height: calc(100dvh - 3.5rem);
+        max-height: 880px;
+      }
+    }
+    /* スクロールバーを極力目立たなくする */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* チェックボックスのスムーズなアニメーション */
+    .check-circle {
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .task-row {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    }
+    .task-row.is-removing {
+      opacity: 0;
+      transform: translateX(12px);
+      pointer-events: none;
+    }
+    .task-row:active {
+      background-color: #F2F2F7;
+    }
+    /* コンテンツ切り替え用の余裕あるフェードアニメーション */
+    @keyframes gentleFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes pureFadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+    .animate-gentle-fade {
+      animation: gentleFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .animate-pure-fade {
+      animation: pureFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    /* モーダルのフェード＆スライド演出 */
+    .modal-backdrop {
+      opacity: 0;
+      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+    }
+    .modal-sheet {
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+      transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.is-open .modal-sheet {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    /* 起動画面フェードアニメーション */
+    #splashScreen {
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #splashContent {
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #splashContent.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  </style>
+</head>
+<body class="bg-ink-100 text-ink-900 font-sans antialiased sm:flex sm:items-center sm:justify-center sm:min-h-screen sm:py-7">
+
+  <!-- スマホ画面基準のメインコンテナ（PCプレビューでも上下左右に余裕を持って美しく表示） -->
+  <div id="app" class="app-shell max-w-md mx-auto w-full bg-white sm:shadow-2xl sm:border sm:border-ink-200 sm:rounded-[32px] flex flex-col relative overflow-hidden">
+
+    <!-- ==================== 0. 起動画面（スプラッシュスクリーン） ==================== -->
+    <div id="splashScreen" class="absolute inset-0 z-50 bg-white flex flex-col items-center justify-center px-6 select-none">
+      <div id="splashContent" class="flex flex-col items-center text-center">
+        <!-- アプリアイコンロゴ -->
+        <div class="w-20 h-20 rounded-[22px] bg-ink-900 shadow-xl flex items-center justify-center mb-5">
+          <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none">
+            <rect x="12" y="15" width="40" height="36" rx="8" stroke="#FFFFFF" stroke-width="3.5"/>
+            <line x1="22" y1="10" x2="22" y2="19" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="42" y1="10" x2="42" y2="19" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="12" y1="26" x2="52" y2="26" stroke="#FFFFFF" stroke-width="3"/>
+            <path d="M24 39l5.5 5.5 11-12" stroke="#34D399" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 class="text-xl font-bold tracking-wider text-ink-900">MY</h2>
+        <p class="text-xs font-medium text-ink-400 mt-1.5 tracking-wide">Calendar · To-Do · Focus Timer</p>
+      </div>
+    </div>
+
+    <!-- ==================== 1. トップヘッダー ==================== -->
+    <header class="px-4 pt-[max(1.5rem,calc(env(safe-area-inset-top)+0.875rem))] pb-3.5 bg-white border-b border-ink-200/70 flex items-center justify-between shrink-0 z-10">
+      <div class="flex items-center gap-1.5">
+        <button id="prevPeriodBtn" type="button" aria-label="前の期間" class="w-9 h-9 rounded-full flex items-center justify-center text-ink-600 hover:bg-ink-100 active:bg-ink-200 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <h1 id="currentMonthLabel" class="text-lg font-bold tracking-tight text-ink-900 min-w-[112px] text-center">
+          2026年 12月
+        </h1>
+        <button id="nextPeriodBtn" type="button" aria-label="次の期間" class="w-9 h-9 rounded-full flex items-center justify-center text-ink-600 hover:bg-ink-100 active:bg-ink-200 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <!-- 今日へ戻るボタン -->
+        <button id="todayBtn" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-ink-200 text-ink-800 hover:bg-ink-100 active:bg-ink-200 whitespace-nowrap shrink-0 transition">
+          今日
+        </button>
+        <!-- 月間 / 週間 表示切替 -->
+        <button id="toggleCalModeBtn" type="button" title="カレンダー表示切替" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-ink-100 text-ink-800 hover:bg-ink-200 active:bg-ink-200 whitespace-nowrap shrink-0 transition flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span id="calModeText">週表示</span>
+        </button>
+        <!-- データ管理モーダル起動 -->
+        <button id="openSettingsBtn" type="button" aria-label="設定とバックアップ" class="w-9 h-9 rounded-full flex items-center justify-center text-ink-600 hover:bg-ink-100 active:bg-ink-200 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== 2. カレンダーエリア（スワイプ対応） ==================== -->
+    <section id="calendarContainer" class="bg-white border-b border-ink-200 px-3 pt-3.5 pb-3.5 shrink-0 select-none touch-pan-y">
+      <!-- 曜日ヘッダー -->
+      <div class="grid grid-cols-7 text-center mb-1.5">
+        <span class="text-[11px] font-semibold text-rose-500">日</span>
+        <span class="text-[11px] font-semibold text-ink-400">月</span>
+        <span class="text-[11px] font-semibold text-ink-400">火</span>
+        <span class="text-[11px] font-semibold text-ink-400">水</span>
+        <span class="text-[11px] font-semibold text-ink-400">木</span>
+        <span class="text-[11px] font-semibold text-ink-400">金</span>
+        <span class="text-[11px] font-semibold text-sky-600">土</span>
+      </div>
+      <!-- 日付グリッド -->
+      <div id="calendarGrid" class="grid grid-cols-7 gap-y-1.5 text-center">
+        <!-- JSで動的に描画 -->
+      </div>
+    </section>
+
+    <!-- ==================== 3. タスクリストヘッダー（タブ＆進捗） ==================== -->
+    <div class="bg-ink-50 border-b border-ink-200 px-3 pt-3 pb-3 shrink-0">
+      <div class="w-full">
+        <!-- モード切替ピルタブ（日付 / いつかやる / 時間割 / タイマー） -->
+        <div class="flex items-center justify-between w-full bg-ink-200/70 p-0.5 rounded-xl overflow-x-auto no-scrollbar">
+          <button id="tabDateBtn" type="button" class="px-2 py-1.5 rounded-lg text-[11px] font-bold bg-white text-ink-900 shadow-sm whitespace-nowrap transition flex items-center justify-center gap-1 shrink-0">
+            <span id="selectedDateLabel">12/9(水)</span>
+            <span id="dateTaskCountBadge" class="px-1.5 py-0.2 rounded-full text-[10px] bg-ink-900 text-white font-semibold">0</span>
+          </button>
+          <button id="tabInboxBtn" type="button" class="px-2 py-1.5 rounded-lg text-[11px] font-bold text-ink-600 hover:text-ink-900 whitespace-nowrap transition flex items-center justify-center gap-1 shrink-0">
+            <span>いつかやる</span>
+            <span id="inboxCountBadge" class="px-1.5 py-0.2 rounded-full text-[10px] bg-ink-200 text-ink-800 font-semibold">0</span>
+          </button>
+          <button id="tabTimetableBtn" type="button" class="px-2 py-1.5 rounded-lg text-[11px] font-bold text-ink-600 hover:text-ink-900 whitespace-nowrap transition flex items-center justify-center gap-1 shrink-0">
+            <span>時間割</span>
+          </button>
+          <button id="tabTimerBtn" type="button" class="px-2 py-1.5 rounded-lg text-[11px] font-bold text-ink-600 hover:text-ink-900 whitespace-nowrap transition flex items-center justify-center gap-1 shrink-0">
+            <span>タイマー</span>
+            <span id="timerStatusBadge" class="hidden px-1.5 py-0.2 rounded-full text-[10px] bg-emerald-600 text-white font-semibold tabular-nums">25:00</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 選択日用：進捗バー＆アクションバー -->
+      <div id="dateSubBar" class="mt-2.5 flex items-center justify-between gap-2">
+        <div class="flex-1 min-w-0 flex items-center gap-1.5">
+          <span class="text-[10px] font-semibold text-ink-500 whitespace-nowrap shrink-0">進捗</span>
+          <div class="flex-1 min-w-[32px] h-1.5 bg-ink-200 rounded-full overflow-hidden">
+            <div id="progressBarFill" class="h-full bg-ink-900 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="progressText" class="text-[11px] font-semibold text-ink-600 tabular-nums w-8 text-right shrink-0">0%</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- 未完了TODOがあるときだけ表示される翌日繰り越しボタン -->
+          <button id="carryOverBtn" type="button" class="hidden text-[11px] font-semibold text-ink-800 bg-white border border-ink-200 px-2 py-1 rounded-lg shadow-2xs hover:bg-ink-100 active:scale-95 whitespace-nowrap transition shrink-0">
+            未完了を明日へ →
+          </button>
+          <!-- 完了済み表示フィルタ -->
+          <button id="toggleCompletedBtn" type="button" class="text-[11px] font-medium text-ink-600 hover:text-ink-900 px-2 py-1 rounded-lg bg-white border border-ink-200 hover:bg-ink-100 whitespace-nowrap transition shrink-0">
+            完了済みを隠す
+          </button>
+        </div>
+      </div>
+
+      <!-- いつかやる用：サブ案内バー -->
+      <div id="inboxSubBar" class="hidden mt-2.5 flex items-center justify-between gap-2">
+        <span class="text-[11px] text-ink-600 truncate">日付未定のTODOを「今日」へ割り当てられます</span>
+        <button id="toggleCompletedInboxBtn" type="button" class="text-[11px] font-medium text-ink-600 hover:text-ink-900 px-2 py-1 rounded-lg bg-white border border-ink-200 hover:bg-ink-100 whitespace-nowrap transition shrink-0">
+          完了済みを隠す
+        </button>
+      </div>
+
+      <!-- 時間割用：曜日セレクターバー -->
+      <div id="timetableSubBar" class="hidden mt-2.5 space-y-1.5">
+        <div class="grid grid-cols-7 gap-1" id="timetableWeekdayBar">
+          <!-- JSで月〜日のピルボタンを描画 -->
+        </div>
+      </div>
+
+      <!-- タイマー用：取り組むタスク表示バー -->
+      <div id="timerSubBar" class="hidden mt-2.5 flex items-center justify-between gap-2 text-[11px]">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="px-1.5 py-0.5 rounded bg-ink-200 text-ink-700 font-bold text-[10px] shrink-0">対象</span>
+          <span id="timerTargetTitle" class="font-semibold text-ink-800 truncate">フリータイマー（タスク未選択）</span>
+        </div>
+        <button id="clearTimerTargetBtn" type="button" class="hidden text-[11px] font-semibold text-ink-500 hover:text-ink-900 whitespace-nowrap shrink-0">
+          解除
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== 4. タスクリスト本体（スクロール領域） ==================== -->
+    <main id="taskListContainer" class="flex-1 overflow-y-auto no-scrollbar bg-white divide-y divide-ink-100 pb-14">
+      <!-- JSでタスクリストを動的描画 -->
+    </main>
+
+    <!-- ==================== 4.5 タイマービュー（タイマータブ選択時に表示） ==================== -->
+    <section id="timerView" class="hidden flex-1 overflow-y-auto no-scrollbar bg-white px-4 pt-6 pb-[max(2rem,calc(env(safe-area-inset-bottom)+1.25rem))] flex flex-col justify-between gap-6">
+      <!-- 上段：円形タイマー＆プリセット -->
+      <div class="flex flex-col items-center">
+        <div class="relative w-48 h-48 flex items-center justify-center">
+          <svg class="w-full h-full -rotate-90" viewBox="0 0 160 160">
+            <circle cx="80" cy="80" r="70" fill="none" stroke="#F2F2F7" stroke-width="8" />
+            <circle id="timerProgressRing" cx="80" cy="80" r="70" fill="none" stroke="#111111" stroke-width="8" stroke-linecap="round" stroke-dasharray="439.82" stroke-dashoffset="0" class="transition-all duration-300" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="timerDisplay" class="text-4xl font-bold tracking-tight text-ink-900 tabular-nums">25:00</span>
+            <div class="flex items-center gap-2 mt-1.5">
+              <button id="timerMinusBtn" type="button" class="w-7 h-7 rounded-full bg-ink-100 text-ink-700 text-xs font-bold hover:bg-ink-200 active:scale-95 transition whitespace-nowrap shrink-0">-1</button>
+              <span id="timerStateLabel" class="text-[11px] font-semibold text-ink-400 whitespace-nowrap">待機中</span>
+              <button id="timerPlusBtn" type="button" class="w-7 h-7 rounded-full bg-ink-100 text-ink-700 text-xs font-bold hover:bg-ink-200 active:scale-95 transition whitespace-nowrap shrink-0">+1</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 時間プリセットピル -->
+        <div class="flex items-center justify-center gap-1.5 mt-3 w-full">
+          <button type="button" data-mins="5" class="timer-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-ink-100 text-ink-800 hover:bg-ink-200 whitespace-nowrap shrink-0 transition">5分</button>
+          <button type="button" data-mins="15" class="timer-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-ink-100 text-ink-800 hover:bg-ink-200 whitespace-nowrap shrink-0 transition">15分</button>
+          <button type="button" data-mins="25" class="timer-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-ink-900 text-white whitespace-nowrap shrink-0 transition">25分</button>
+          <button type="button" data-mins="45" class="timer-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-ink-100 text-ink-800 hover:bg-ink-200 whitespace-nowrap shrink-0 transition">45分</button>
+          <button type="button" data-mins="60" class="timer-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-ink-100 text-ink-800 hover:bg-ink-200 whitespace-nowrap shrink-0 transition">60分</button>
+        </div>
+
+        <!-- スタート / リセット 操作ボタン -->
+        <div class="flex items-center gap-2.5 w-full mt-4">
+          <button id="timerStartPauseBtn" type="button" class="flex-1 py-3 rounded-2xl bg-ink-900 text-white text-sm font-bold hover:bg-ink-800 active:scale-[0.99] transition shadow-sm flex items-center justify-center gap-2 whitespace-nowrap">
+            <svg id="timerPlayIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="timerPauseIcon" class="hidden w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            <span id="timerStartPauseText">スタート</span>
+          </button>
+          <button id="timerResetBtn" type="button" class="px-5 py-3 rounded-2xl bg-ink-100 text-ink-800 text-sm font-bold hover:bg-ink-200 active:scale-[0.99] transition whitespace-nowrap shrink-0">
+            リセット
+          </button>
+        </div>
+      </div>
+
+      <!-- 下段：開始音・終了音の設定カード -->
+      <div class="bg-ink-50 border border-ink-200/80 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-ink-900 flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-ink-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+            サウンド設定
+          </span>
+          <span class="text-[10px] font-medium text-ink-400">▶ で試聴（マナーモード時は消音）</span>
+        </div>
+
+        <!-- 開始音設定 -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="startSoundSelect" class="text-xs font-semibold text-ink-600 w-12 shrink-0 whitespace-nowrap">開始音</label>
+            <select id="startSoundSelect" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-white border border-ink-200 text-xs font-semibold text-ink-900 focus:outline-none focus:ring-2 focus:ring-ink-900">
+              <option value="none">なし（無音）</option>
+              <option value="bell">クリアベル</option>
+              <option value="chime">2音チャイム</option>
+              <option value="digital">デジタルピッ</option>
+              <option value="marimba">マリンバ風</option>
+              <option value="fanfare">上昇ファンファーレ</option>
+              <option value="custom">自分の音声ファイル</option>
+            </select>
+            <button id="uploadStartSoundBtn" type="button" title="音声ファイルを選択" aria-label="開始音の音声ファイルを選択" class="w-9 h-9 rounded-xl bg-white border border-ink-200 text-ink-700 hover:bg-ink-100 active:scale-95 flex items-center justify-center shrink-0 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+            </button>
+            <button id="previewStartSoundBtn" type="button" aria-label="開始音を試聴" class="w-9 h-9 rounded-xl bg-white border border-ink-200 text-ink-800 hover:bg-ink-100 active:scale-95 flex items-center justify-center shrink-0 transition">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <input id="startSoundFileInput" type="file" accept="audio/*" class="hidden">
+          </div>
+          <div id="startCustomFileRow" class="hidden pl-14 flex items-center justify-between gap-2 text-[11px]">
+            <span id="startCustomFileName" class="text-ink-600 font-medium truncate">ファイル未選択</span>
+            <button id="changeStartFileBtn" type="button" class="text-ink-900 font-bold underline whitespace-nowrap shrink-0">選択</button>
+          </div>
+        </div>
+
+        <!-- 終了音設定 -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="endSoundSelect" class="text-xs font-semibold text-ink-600 w-12 shrink-0 whitespace-nowrap">終了音</label>
+            <select id="endSoundSelect" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-white border border-ink-200 text-xs font-semibold text-ink-900 focus:outline-none focus:ring-2 focus:ring-ink-900">
+              <option value="none">なし（無音）</option>
+              <option value="bell">クリアベル</option>
+              <option value="chime">2音チャイム</option>
+              <option value="digital">デジタルピッ</option>
+              <option value="marimba">マリンバ風</option>
+              <option value="fanfare">上昇ファンファーレ</option>
+              <option value="custom">自分の音声ファイル</option>
+            </select>
+            <button id="uploadEndSoundBtn" type="button" title="音声ファイルを選択" aria-label="終了音の音声ファイルを選択" class="w-9 h-9 rounded-xl bg-white border border-ink-200 text-ink-700 hover:bg-ink-100 active:scale-95 flex items-center justify-center shrink-0 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+            </button>
+            <button id="previewEndSoundBtn" type="button" aria-label="終了音を試聴" class="w-9 h-9 rounded-xl bg-white border border-ink-200 text-ink-800 hover:bg-ink-100 active:scale-95 flex items-center justify-center shrink-0 transition">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <input id="endSoundFileInput" type="file" accept="audio/*" class="hidden">
+          </div>
+          <div id="endCustomFileRow" class="hidden pl-14 flex items-center justify-between gap-2 text-[11px]">
+            <span id="endCustomFileName" class="text-ink-600 font-medium truncate">ファイル未選択</span>
+            <button id="changeEndFileBtn" type="button" class="text-ink-900 font-bold underline whitespace-nowrap shrink-0">選択</button>
+          </div>
+        </div>
+
+        <!-- フォールバック用音声プレイヤー（display:noneを避けて互換性確保） -->
+        <audio id="startAudioEl" playsinline preload="auto" style="width:0;height:0;opacity:0;position:absolute;pointer-events:none;"></audio>
+        <audio id="endAudioEl" playsinline preload="auto" style="width:0;height:0;opacity:0;position:absolute;pointer-events:none;"></audio>
+      </div>
+    </section>
+
+    <!-- ==================== 5. ボトムクイック入力バー（親指ゾーン固定） ==================== -->
+    <footer id="bottomFooter" class="bg-white border-t border-ink-200 px-3 pt-3.5 pb-[max(1.5rem,calc(env(safe-area-inset-bottom)+0.875rem))] shrink-0 z-20 shadow-[0_-4px_16px_rgba(0,0,0,0.04)]">
+      <!-- 1 & 2. TODO / 予定 クイック追加フォーム -->
+      <form id="quickAddForm" class="space-y-2.5">
+        <!-- 種別切替スイッチ（TODO / 予定） -->
+        <div id="quickTypeSelectorRow" class="flex items-center justify-between gap-2">
+          <div class="inline-flex bg-ink-100 p-0.5 rounded-lg">
+            <button id="typeTodoBtn" type="button" class="px-3.5 py-1 rounded-md text-xs font-bold bg-ink-900 text-white whitespace-nowrap shrink-0 transition">
+              TODO
+            </button>
+            <button id="typeEventBtn" type="button" class="px-3.5 py-1 rounded-md text-xs font-bold text-ink-600 hover:text-ink-900 whitespace-nowrap shrink-0 transition">
+              予定
+            </button>
+          </div>
+        </div>
+
+        <!-- 折りたたみ式オプションパネル（タグ・時間・日付未定） -->
+        <div id="quickOptionsPanel" class="hidden pt-1 pb-1.5 space-y-2 border-t border-ink-100">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button type="button" data-tag="" class="tag-select-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-ink-900 text-white whitespace-nowrap transition shrink-0">なし</button>
+            <button type="button" data-tag="仕事" class="tag-select-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-ink-100 text-ink-800 whitespace-nowrap transition shrink-0">仕事</button>
+            <button type="button" data-tag="学習" class="tag-select-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-ink-100 text-ink-800 whitespace-nowrap transition shrink-0">学習</button>
+            <button type="button" data-tag="生活" class="tag-select-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-ink-100 text-ink-800 whitespace-nowrap transition shrink-0">生活</button>
+            <button type="button" data-tag="重要" class="tag-select-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-ink-100 text-ink-800 whitespace-nowrap transition shrink-0">重要</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="quickTimeInput" type="text" placeholder="時間・目安 (例: 14:00 / 30分)" class="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-ink-100 text-xs font-medium text-ink-900 focus:outline-none focus:ring-2 focus:ring-ink-900 focus:bg-white">
+            <button id="quickInboxToggle" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-ink-200 text-ink-700 bg-white hover:bg-ink-100 whitespace-nowrap transition shrink-0">
+              日付未定に追加
+            </button>
+          </div>
+        </div>
+
+        <!-- メイン入力行 -->
+        <div class="flex items-center gap-2">
+          <button id="toggleOptionsBtn" type="button" aria-label="詳細オプション" class="w-10 h-10 rounded-xl bg-ink-100 text-ink-600 flex items-center justify-center shrink-0 hover:bg-ink-200 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          </button>
+          <input id="quickTaskInput" type="text" placeholder="12/9(水) にTODOを追加..." autocomplete="off" class="flex-1 min-w-0 h-10 px-3.5 rounded-xl bg-ink-100 text-sm font-medium text-ink-900 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-ink-900 focus:bg-white transition">
+          <button type="submit" aria-label="追加する" class="h-10 px-4 rounded-xl bg-ink-900 text-white text-xs font-bold hover:bg-ink-800 active:scale-95 whitespace-nowrap shrink-0 transition shadow-sm">
+            追加
+          </button>
+        </div>
+      </form>
+
+      <!-- 3. 時間割タブ用追加フォーム -->
+      <form id="timetableAddForm" class="hidden space-y-2.5">
+        <div class="flex items-center gap-1.5">
+          <span id="timetableFormDayLabel" class="px-2 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold whitespace-nowrap shrink-0">水曜</span>
+          <input id="ttStartTimeInput" type="time" value="09:00" required class="px-2 py-1 rounded-lg bg-ink-100 text-xs font-bold text-ink-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-ink-900">
+          <span class="text-xs text-ink-400">〜</span>
+          <input id="ttEndTimeInput" type="time" value="10:00" required class="px-2 py-1 rounded-lg bg-ink-100 text-xs font-bold text-ink-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-ink-900">
+          <select id="ttTagInput" class="flex-1 min-w-0 px-2 py-1 rounded-lg bg-ink-100 text-xs font-semibold text-ink-800 focus:outline-none focus:ring-2 focus:ring-ink-900">
+            <option value="">タグなし</option>
+            <option value="仕事">仕事</option>
+            <option value="学習">学習</option>
+            <option value="生活">生活</option>
+            <option value="重要">重要</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="ttTitleInput" type="text" placeholder="科目名や固定予定を入力..." autocomplete="off" class="flex-1 min-w-0 h-10 px-3.5 rounded-xl bg-ink-100 text-sm font-medium text-ink-900 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-ink-900 focus:bg-white transition">
+          <button type="submit" class="h-10 px-4 rounded-xl bg-ink-900 text-white text-xs font-bold hover:bg-ink-800 active:scale-95 whitespace-nowrap shrink-0 transition shadow-sm">
+            登録
+          </button>
+        </div>
+      </form>
+    </footer>
+
+    <!-- ==================== トースト通知コンテナ ==================== -->
+    <div id="toastContainer" class="pointer-events-none absolute bottom-32 left-3 right-3 z-50 flex flex-col gap-2 items-center"></div>
+
+    <!-- ==================== タスク・予定編集モーダル ==================== -->
+    <div id="editModal" class="modal-backdrop hidden fixed inset-0 z-40 bg-black/40 backdrop-blur-[1px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="modal-sheet bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 pb-[max(1.75rem,calc(env(safe-area-inset-bottom)+1rem))] sm:pb-5 shadow-2xl border border-ink-200">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-base font-bold text-ink-900">詳細・編集</h2>
+          <button id="closeEditModalBtn" type="button" class="w-8 h-8 rounded-full bg-ink-100 text-ink-600 flex items-center justify-center hover:bg-ink-200 transition-colors duration-200">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <form id="editTaskForm" class="space-y-3">
+          <input id="editTaskId" type="hidden">
+
+          <div>
+            <label class="block text-xs font-semibold text-ink-600 mb-1">種別</label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="editItemType" value="todo" class="peer sr-only">
+                <div class="py-2 px-3 rounded-xl border border-ink-200 text-center text-xs font-bold text-ink-600 peer-checked:bg-ink-900 peer-checked:text-white peer-checked:border-ink-900 whitespace-nowrap transition">
+                  TODO
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="editItemType" value="event" class="peer sr-only">
+                <div class="py-2 px-3 rounded-xl border border-ink-200 text-center text-xs font-bold text-ink-600 peer-checked:bg-ink-900 peer-checked:text-white peer-checked:border-ink-900 whitespace-nowrap transition">
+                  予定
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-ink-600 mb-1">タイトル</label>
+            <input id="editTitleInput" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-ink-100 text-sm font-medium text-ink-900 focus:outline-none focus:ring-2 focus:ring-ink-900 focus:bg-white">
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-ink-600 mb-1">日付（空欄で「いつかやる」）</label>
+              <input id="editDateInput" type="date" class="w-full px-3 py-2 rounded-xl bg-ink-100 text-xs font-medium text-ink-900 focus:outline-none focus:ring-2 focus:ring-ink-900 focus:bg-white">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-ink-600 mb-1">時間・所要目安</label>
+              <input id="editTimeInput" type="text" placeholder="例: 10:30 / 45分" class="w-full px-3 py-2 rounded-xl bg-ink-100 text-xs font-medium text-ink-900 focus:outline-none focus:ring-2 focus:ring-ink-900 focus:bg-white">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-ink-600 mb-1">カテゴリタグ</label>
+            <select id="editTagInput" class="w-full px-3 py-2.5 rounded-xl bg-ink-100 text-xs font-medium text-ink-900 focus:outline-none focus:ring-2 focus:ring-ink-900 focus:bg-white">
+              <option value="">なし</option>
+              <option value="仕事">仕事</option>
+              <option value="学習">学習</option>
+              <option value="生活">生活</option>
+              <option value="重要">重要</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-ink-600 mb-1">メモ</label>
+            <textarea id="editNoteInput" rows="2" placeholder="補足や場所、持ち物など..." class="w-full px-3.5 py-2 rounded-xl bg-ink-100 text-xs text-ink-900 focus:outline-none focus:ring-2 focus:ring-ink-900 focus:bg-white resize-none"></textarea>
+          </div>
+
+          <div class="flex items-center gap-2 pt-2">
+            <button id="deleteTaskModalBtn" type="button" class="px-4 py-2.5 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold hover:bg-rose-100 transition">
+              削除する
+            </button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-ink-900 text-white text-xs font-bold hover:bg-ink-800 transition">
+              変更を保存
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== 設定・バックアップモーダル ==================== -->
+    <div id="settingsModal" class="modal-backdrop hidden fixed inset-0 z-40 bg-black/40 backdrop-blur-[1px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="modal-sheet bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 pb-[max(1.75rem,calc(env(safe-area-inset-bottom)+1rem))] sm:pb-5 shadow-2xl border border-ink-200">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-base font-bold text-ink-900">データ管理・ヘルプ</h2>
+          <button id="closeSettingsModalBtn" type="button" class="w-8 h-8 rounded-full bg-ink-100 text-ink-600 flex items-center justify-center hover:bg-ink-200 transition-colors duration-200">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="space-y-3 text-xs text-ink-600">
+          <div class="p-3.5 rounded-2xl bg-ink-50 border border-ink-200/80 space-y-1">
+            <p class="font-bold text-ink-900">使い方のヒント</p>
+            <ul class="list-disc list-inside space-y-1 text-[11px]">
+              <li>カレンダー部分を左右にスワイプすると月（または週）を移動できます。</li>
+              <li>日付の黒い点は未完了タスク、塗りつぶし丸は全タスク完了を表します。</li>
+              <li>タスクをタップすると詳細編集やメモの追加ができます。</li>
+            </ul>
+          </div>
+
+          <div class="pt-1 space-y-2">
+            <button id="exportJsonBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-ink-900 text-white font-bold text-xs hover:bg-ink-800 transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+              バックアップ用JSONをコピー
+            </button>
+
+            <button id="clearCompletedBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-ink-100 text-ink-800 font-semibold text-xs hover:bg-ink-200 transition">
+              完了済みタスクをすべて削除
+            </button>
+
+            <button id="resetAllDataBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-rose-50 text-rose-600 font-semibold text-xs hover:bg-rose-100 transition">
+              すべてのデータを初期化（全削除）
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== アプリケーションロジック ==================== -->
+  <script>
+    (() => {
+      // --- 定数・ストレージキー ---
+      const STORAGE_KEYS = {
+        TASKS: 'my_app_tasks_v1',
+        TIMETABLE: 'my_app_timetable_v1',
+        SOUND_PREFS: 'my_app_sound_prefs_v1'
+      };
+      const WEEKDAY_NAMES = ['日', '月', '火', '水', '木', '金', '土'];
+      const WEEKDAY_ORDER = [1, 2, 3, 4, 5, 6, 0]; // 月〜日
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 70; // 439.822971502571
+
+      // --- アプリケーション状態 ---
+      const todayObj = new Date();
+      const todayStr = formatDateKey(todayObj);
+
+      const state = {
+        tasks: [],
+        timetable: [],
+        selectedDate: todayStr,
+        viewYear: todayObj.getFullYear(),
+        viewMonth: todayObj.getMonth(),
+        calMode: 'month', // 'month' | 'week'
+        activeTab: 'date', // 'date' | 'inbox' | 'timetable' | 'timer'
+        hideCompleted: false,
+        quickType: 'todo', // 'todo' | 'event'
+        quickTag: '',
+        quickToInbox: false,
+        selectedTimetableDay: todayObj.getDay(),
+        resetConfirmPending: false,
+        resetConfirmTimerId: null,
+        timer: {
+          totalSeconds: 25 * 60,
+          remainingSeconds: 25 * 60,
+          isRunning: false,
+          hasStartedOnce: false,
+          intervalId: null,
+          targetTitle: '',
+          startSound: 'chime',
+          endSound: 'bell',
+          customStartName: '',
+          customEndName: '',
+          customStartUrl: '',
+          customEndUrl: '',
+          previewingSlot: null // 'start' | 'end' | null
+        }
+      };
+
+      const presetWavUrls = {};
+
+      // --- DOM要素参照 ---
+      const els = {
+        splashScreen: document.getElementById('splashScreen'),
+        splashContent: document.getElementById('splashContent'),
+
+        prevPeriodBtn: document.getElementById('prevPeriodBtn'),
+        currentMonthLabel: document.getElementById('currentMonthLabel'),
+        nextPeriodBtn: document.getElementById('nextPeriodBtn'),
+        todayBtn: document.getElementById('todayBtn'),
+        toggleCalModeBtn: document.getElementById('toggleCalModeBtn'),
+        calModeText: document.getElementById('calModeText'),
+        openSettingsBtn: document.getElementById('openSettingsBtn'),
+
+        calendarContainer: document.getElementById('calendarContainer'),
+        calendarGrid: document.getElementById('calendarGrid'),
+
+        tabDateBtn: document.getElementById('tabDateBtn'),
+        selectedDateLabel: document.getElementById('selectedDateLabel'),
+        dateTaskCountBadge: document.getElementById('dateTaskCountBadge'),
+        tabInboxBtn: document.getElementById('tabInboxBtn'),
+        inboxCountBadge: document.getElementById('inboxCountBadge'),
+        tabTimetableBtn: document.getElementById('tabTimetableBtn'),
+        tabTimerBtn: document.getElementById('tabTimerBtn'),
+        timerStatusBadge: document.getElementById('timerStatusBadge'),
+
+        dateSubBar: document.getElementById('dateSubBar'),
+        progressBarFill: document.getElementById('progressBarFill'),
+        progressText: document.getElementById('progressText'),
+        carryOverBtn: document.getElementById('carryOverBtn'),
+        toggleCompletedBtn: document.getElementById('toggleCompletedBtn'),
+
+        inboxSubBar: document.getElementById('inboxSubBar'),
+        toggleCompletedInboxBtn: document.getElementById('toggleCompletedInboxBtn'),
+
+        timetableSubBar: document.getElementById('timetableSubBar'),
+        timetableWeekdayBar: document.getElementById('timetableWeekdayBar'),
+
+        timerSubBar: document.getElementById('timerSubBar'),
+        timerTargetTitle: document.getElementById('timerTargetTitle'),
+        clearTimerTargetBtn: document.getElementById('clearTimerTargetBtn'),
+
+        taskListContainer: document.getElementById('taskListContainer'),
+        timerView: document.getElementById('timerView'),
+        timerProgressRing: document.getElementById('timerProgressRing'),
+        timerDisplay: document.getElementById('timerDisplay'),
+        timerMinusBtn: document.getElementById('timerMinusBtn'),
+        timerStateLabel: document.getElementById('timerStateLabel'),
+        timerPlusBtn: document.getElementById('timerPlusBtn'),
+        timerPresetBtns: document.querySelectorAll('.timer-preset-btn'),
+        timerStartPauseBtn: document.getElementById('timerStartPauseBtn'),
+        timerPlayIcon: document.getElementById('timerPlayIcon'),
+        timerPauseIcon: document.getElementById('timerPauseIcon'),
+        timerStartPauseText: document.getElementById('timerStartPauseText'),
+        timerResetBtn: document.getElementById('timerResetBtn'),
+
+        startSoundSelect: document.getElementById('startSoundSelect'),
+        uploadStartSoundBtn: document.getElementById('uploadStartSoundBtn'),
+        previewStartSoundBtn: document.getElementById('previewStartSoundBtn'),
+        startSoundFileInput: document.getElementById('startSoundFileInput'),
+        startCustomFileRow: document.getElementById('startCustomFileRow'),
+        startCustomFileName: document.getElementById('startCustomFileName'),
+        changeStartFileBtn: document.getElementById('changeStartFileBtn'),
+
+        endSoundSelect: document.getElementById('endSoundSelect'),
+        uploadEndSoundBtn: document.getElementById('uploadEndSoundBtn'),
+        previewEndSoundBtn: document.getElementById('previewEndSoundBtn'),
+        endSoundFileInput: document.getElementById('endSoundFileInput'),
+        endCustomFileRow: document.getElementById('endCustomFileRow'),
+        endCustomFileName: document.getElementById('endCustomFileName'),
+        changeEndFileBtn: document.getElementById('changeEndFileBtn'),
+
+        startAudioEl: document.getElementById('startAudioEl'),
+        endAudioEl: document.getElementById('endAudioEl'),
+
+        bottomFooter: document.getElementById('bottomFooter'),
+        quickAddForm: document.getElementById('quickAddForm'),
+        quickTypeSelectorRow: document.getElementById('quickTypeSelectorRow'),
+        typeTodoBtn: document.getElementById('typeTodoBtn'),
+        typeEventBtn: document.getElementById('typeEventBtn'),
+        quickOptionsPanel: document.getElementById('quickOptionsPanel'),
+        tagSelectBtns: document.querySelectorAll('.tag-select-btn'),
+        quickTimeInput: document.getElementById('quickTimeInput'),
+        quickInboxToggle: document.getElementById('quickInboxToggle'),
+        toggleOptionsBtn: document.getElementById('toggleOptionsBtn'),
+        quickTaskInput: document.getElementById('quickTaskInput'),
+
+        timetableAddForm: document.getElementById('timetableAddForm'),
+        timetableFormDayLabel: document.getElementById('timetableFormDayLabel'),
+        ttStartTimeInput: document.getElementById('ttStartTimeInput'),
+        ttEndTimeInput: document.getElementById('ttEndTimeInput'),
+        ttTagInput: document.getElementById('ttTagInput'),
+        ttTitleInput: document.getElementById('ttTitleInput'),
+
+        toastContainer: document.getElementById('toastContainer'),
+
+        editModal: document.getElementById('editModal'),
+        closeEditModalBtn: document.getElementById('closeEditModalBtn'),
+        editTaskForm: document.getElementById('editTaskForm'),
+        editTaskId: document.getElementById('editTaskId'),
+        editTitleInput: document.getElementById('editTitleInput'),
+        editDateInput: document.getElementById('editDateInput'),
+        editTimeInput: document.getElementById('editTimeInput'),
+        editTagInput: document.getElementById('editTagInput'),
+        editNoteInput: document.getElementById('editNoteInput'),
+        deleteTaskModalBtn: document.getElementById('deleteTaskModalBtn'),
+
+        settingsModal: document.getElementById('settingsModal'),
+        closeSettingsModalBtn: document.getElementById('closeSettingsModalBtn'),
+        exportJsonBtn: document.getElementById('exportJsonBtn'),
+        clearCompletedBtn: document.getElementById('clearCompletedBtn'),
+        resetAllDataBtn: document.getElementById('resetAllDataBtn')
+      };
+
+      // --- ユーティリティ関数 ---
+      function formatDateKey(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function parseDateKey(dateStr) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function formatShortDateJP(dateStr) {
+        const d = parseDateKey(dateStr);
+        return `${d.getMonth() + 1}/${d.getDate()}(${WEEKDAY_NAMES[d.getDay()]})`;
+      }
+
+      function addDaysToDateKey(dateStr, days) {
+        const d = parseDateKey(dateStr);
+        d.setDate(d.getDate() + days);
+        return formatDateKey(d);
+      }
+
+      function generateId(prefix = 'id') {
+        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function escapeHTML(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getTagBadgeHTML(tag) {
+        if (!tag) return '';
+        const styles = {
+          '仕事': 'bg-sky-50 text-sky-700 border-sky-200',
+          '学習': 'bg-violet-50 text-violet-700 border-violet-200',
+          '生活': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+          '重要': 'bg-rose-50 text-rose-700 border-rose-200'
+        };
+        const cls = styles[tag] || 'bg-ink-100 text-ink-700 border-ink-200';
+        return `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${cls} shrink-0">${escapeHTML(tag)}</span>`;
+      }
+
+      function formatSeconds(totalSec) {
+        const mins = Math.floor(Math.max(0, totalSec) / 60);
+        const secs = Math.max(0, totalSec) % 60;
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+
+      function extractMinutesFromText(text) {
+        if (!text) return null;
+        const match = String(text).match(/(\d+)\s*(?:分|min|m\b)/i);
+        if (match) {
+          const val = parseInt(match[1], 10);
+          if (val >= 1 && val <= 180) return val;
+        }
+        return null;
+      }
+
+      // --- フェード＆モーダル制御ヘルパー ---
+      function triggerFade(el, pure = false) {
+        if (!el) return;
+        const cls = pure ? 'animate-pure-fade' : 'animate-gentle-fade';
+        el.classList.remove('animate-gentle-fade', 'animate-pure-fade');
+        void el.offsetWidth; // リフローさせてアニメーションを再発火
+        el.classList.add(cls);
+      }
+
+      function openModalWithFade(modalEl) {
+        if (!modalEl) return;
+        modalEl.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            modalEl.classList.add('is-open');
+          });
+        });
+      }
+
+      function closeModalWithFade(modalEl, afterClose = null) {
+        if (!modalEl) return;
+        modalEl.classList.remove('is-open');
+        setTimeout(() => {
+          modalEl.classList.add('hidden');
+          if (typeof afterClose === 'function') afterClose();
+        }, 330);
+      }
+
+      // --- トースト通知 ---
+      function showToast(message, actionLabel = '', onAction = null) {
+        const toast = document.createElement('div');
+        toast.className = 'pointer-events-auto bg-ink-900/95 text-white text-xs font-medium px-3.5 py-2.5 rounded-xl shadow-lg flex items-center justify-between gap-3 max-w-full transition-all duration-300 ease-out opacity-0 translate-y-2';
+
+        const msgSpan = document.createElement('span');
+        msgSpan.className = 'truncate';
+        msgSpan.textContent = message;
+        toast.appendChild(msgSpan);
+
+        if (actionLabel && typeof onAction === 'function') {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-2.5 py-1 rounded-lg bg-white text-ink-900 font-bold text-[11px] shrink-0 active:scale-95 transition';
+          btn.textContent = actionLabel;
+          btn.addEventListener('click', () => {
+            onAction();
+            toast.remove();
+          });
+          toast.appendChild(btn);
+        }
+
+        els.toastContainer.appendChild(toast);
+        requestAnimationFrame(() => {
+          toast.classList.remove('opacity-0', 'translate-y-2');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.remove(), 320);
+        }, 3800);
+      }
+
+      // --- 起動画面（ゆったりフェードイン → 待機 → フェードアウト 計約2.6秒） ---
+      function runSplashScreen() {
+        if (!els.splashScreen || !els.splashContent) return;
+        let dismissed = false;
+
+        const dismissSplash = () => {
+          if (dismissed) return;
+          dismissed = true;
+          els.splashScreen.style.opacity = '0';
+          els.splashScreen.style.pointerEvents = 'none';
+          setTimeout(() => {
+            if (els.splashScreen) {
+              els.splashScreen.style.display = 'none';
+            }
+          }, 820);
+        };
+
+        els.splashScreen.addEventListener('click', dismissSplash);
+
+        requestAnimationFrame(() => {
+          els.splashContent.classList.add('is-visible');
+        });
+
+        setTimeout(dismissSplash, 1850);
+      }
+
+      // --- データ永続化（localStorage） ---
+      function loadTasks() {
+        try {
+          const rawTasks = localStorage.getItem(STORAGE_KEYS.TASKS);
+          state.tasks = rawTasks ? JSON.parse(rawTasks) : [];
+          if (!Array.isArray(state.tasks)) state.tasks = [];
+        } catch (_) {
+          state.tasks = [];
+        }
+
+        try {
+          const rawTimetable = localStorage.getItem(STORAGE_KEYS.TIMETABLE);
+          state.timetable = rawTimetable ? JSON.parse(rawTimetable) : [];
+          if (!Array.isArray(state.timetable)) state.timetable = [];
+        } catch (_) {
+          state.timetable = [];
+        }
+
+        try {
+          const rawPrefs = localStorage.getItem(STORAGE_KEYS.SOUND_PREFS);
+          if (rawPrefs) {
+            const prefs = JSON.parse(rawPrefs);
+            if (prefs.startSound) state.timer.startSound = prefs.startSound;
+            if (prefs.endSound) state.timer.endSound = prefs.endSound;
+          }
+        } catch (_) {}
+      }
+
+      function saveTasks() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(state.tasks));
+        } catch (_) {}
+      }
+
+      function saveTimetable() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.TIMETABLE, JSON.stringify(state.timetable));
+        } catch (_) {}
+      }
+
+      function saveSoundPrefs() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.SOUND_PREFS, JSON.stringify({
+            startSound: state.timer.startSound,
+            endSound: state.timer.endSound
+          }));
+        } catch (_) {}
+      }
+
+      // --- 既定WAV音声合成（マナーモード時は自動消音される標準<audio>再生用） ---
+      function buildWavBlobUrl(notes) {
+        const sampleRate = 22050;
+        const totalDuration = notes.reduce((acc, n) => Math.max(acc, n.start + n.dur), 0) + 0.08;
+        const numSamples = Math.ceil(sampleRate * totalDuration);
+        const samples = new Float32Array(numSamples);
+
+        for (const note of notes) {
+          const startIdx = Math.floor(note.start * sampleRate);
+          const len = Math.floor(note.dur * sampleRate);
+          for (let i = 0; i < len && startIdx + i < numSamples; i++) {
+            const t = i / sampleRate;
+            const env = Math.min(1, t / 0.012) * Math.exp(-3.8 * (t / note.dur));
+            const wave = Math.sin(2 * Math.PI * note.freq * t) + 0.25 * Math.sin(4 * Math.PI * note.freq * t);
+            samples[startIdx + i] += wave * (note.gain || 0.35) * env;
+          }
+        }
+
+        const buffer = new ArrayBuffer(44 + numSamples * 2);
+        const view = new DataView(buffer);
+
+        const writeStr = (offset, s) => {
+          for (let i = 0; i < s.length; i++) view.setUint8(offset + i, s.charCodeAt(i));
+        };
+
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + numSamples * 2, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        view.setUint32(40, numSamples * 2, true);
+
+        for (let i = 0; i < numSamples; i++) {
+          const clamped = Math.max(-1, Math.min(1, samples[i]));
+          view.setInt16(44 + i * 2, clamped < 0 ? clamped * 0x8000 : clamped * 0x7FFF, true);
+        }
+
+        return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
+      }
+
+      function initPresetWavUrls() {
+        presetWavUrls.bell = buildWavBlobUrl([
+          { freq: 1046.5, start: 0, dur: 0.9, gain: 0.42 },
+          { freq: 2093.0, start: 0, dur: 0.45, gain: 0.15 }
+        ]);
+        presetWavUrls.chime = buildWavBlobUrl([
+          { freq: 659.25, start: 0, dur: 0.42, gain: 0.38 },
+          { freq: 523.25, start: 0.32, dur: 0.75, gain: 0.42 }
+        ]);
+        presetWavUrls.digital = buildWavBlobUrl([
+          { freq: 880, start: 0, dur: 0.11, gain: 0.36 },
+          { freq: 880, start: 0.16, dur: 0.11, gain: 0.36 },
+          { freq: 1174.66, start: 0.34, dur: 0.28, gain: 0.4 }
+        ]);
+        presetWavUrls.marimba = buildWavBlobUrl([
+          { freq: 523.25, start: 0, dur: 0.22, gain: 0.4 },
+          { freq: 659.25, start: 0.14, dur: 0.22, gain: 0.4 },
+          { freq: 783.99, start: 0.28, dur: 0.45, gain: 0.42 }
+        ]);
+        presetWavUrls.fanfare = buildWavBlobUrl([
+          { freq: 523.25, start: 0, dur: 0.16, gain: 0.36 },
+          { freq: 659.25, start: 0.15, dur: 0.16, gain: 0.36 },
+          { freq: 783.99, start: 0.30, dur: 0.16, gain: 0.38 },
+          { freq: 1046.5, start: 0.46, dur: 0.65, gain: 0.45 }
+        ]);
+      }
+
+      // --- カスタム音声ファイル保存（IndexedDB） ---
+      function openSoundDB() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) {
+            reject(new Error('IndexedDB unavailable'));
+            return;
+          }
+          const req = indexedDB.open('MY_TimerSoundsDB', 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains('sounds')) {
+              db.createObjectStore('sounds', { keyPath: 'slot' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveCustomSoundToDB(slot, name, blob) {
+        try {
+          const db = await openSoundDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction('sounds', 'readwrite');
+            tx.objectStore('sounds').put({ slot, name, blob });
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (_) {}
+      }
+
+      async function loadCustomSoundsFromDB() {
+        try {
+          const db = await openSoundDB();
+          const items = await new Promise((resolve, reject) => {
+            const tx = db.transaction('sounds', 'readonly');
+            const req = tx.objectStore('sounds').getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => reject(req.error);
+          });
+          for (const item of items) {
+            if (item && item.blob) {
+              const url = URL.createObjectURL(item.blob);
+              if (item.slot === 'start') {
+                state.timer.customStartName = item.name || 'カスタム音声';
+                state.timer.customStartUrl = url;
+              } else if (item.slot === 'end') {
+                state.timer.customEndName = item.name || 'カスタム音声';
+                state.timer.customEndUrl = url;
+              }
+            }
+          }
+          renderSoundControls();
+        } catch (_) {}
+      }
+
+      async function clearCustomSoundsFromDB() {
+        try {
+          const db = await openSoundDB();
+          await new Promise((resolve) => {
+            const tx = db.transaction('sounds', 'readwrite');
+            tx.objectStore('sounds').clear();
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          });
+        } catch (_) {}
+      }
+
+      function getSoundUrlForSlot(slot) {
+        const key = slot === 'start' ? state.timer.startSound : state.timer.endSound;
+        if (key === 'none') return '';
+        if (key === 'custom') {
+          return slot === 'start' ? state.timer.customStartUrl : state.timer.customEndUrl;
+        }
+        return presetWavUrls[key] || '';
+      }
+
+      function stopAllSoundPreviews() {
+        [els.startAudioEl, els.endAudioEl].forEach((audioEl) => {
+          if (!audioEl) return;
+          try {
+            audioEl.pause();
+            audioEl.currentTime = 0;
+          } catch (_) {}
+        });
+        state.timer.previewingSlot = null;
+        updatePreviewButtonIcons();
+      }
+
+      function updatePreviewButtonIcons() {
+        const playSvg = '<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+        const stopSvg = '<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>';
+
+        if (state.timer.previewingSlot === 'start') {
+          els.previewStartSoundBtn.innerHTML = stopSvg;
+          els.previewStartSoundBtn.classList.add('bg-ink-900', 'text-white', 'border-ink-900');
+          els.previewStartSoundBtn.classList.remove('bg-white', 'text-ink-800', 'border-ink-200');
+        } else {
+          els.previewStartSoundBtn.innerHTML = playSvg;
+          els.previewStartSoundBtn.classList.remove('bg-ink-900', 'text-white', 'border-ink-900');
+          els.previewStartSoundBtn.classList.add('bg-white', 'text-ink-800', 'border-ink-200');
+        }
+
+        if (state.timer.previewingSlot === 'end') {
+          els.previewEndSoundBtn.innerHTML = stopSvg;
+          els.previewEndSoundBtn.classList.add('bg-ink-900', 'text-white', 'border-ink-900');
+          els.previewEndSoundBtn.classList.remove('bg-white', 'text-ink-800', 'border-ink-200');
+        } else {
+          els.previewEndSoundBtn.innerHTML = playSvg;
+          els.previewEndSoundBtn.classList.remove('bg-ink-900', 'text-white', 'border-ink-900');
+          els.previewEndSoundBtn.classList.add('bg-white', 'text-ink-800', 'border-ink-200');
+        }
+      }
+
+      function playTimerSound(slot, isPreview = false) {
+        const soundKey = slot === 'start' ? state.timer.startSound : state.timer.endSound;
+        const audioEl = slot === 'start' ? els.startAudioEl : els.endAudioEl;
+        if (!audioEl) return;
+
+        if (soundKey === 'none') {
+          if (isPreview) showToast('「なし（無音）」が選択されています');
+          return;
+        }
+
+        const url = getSoundUrlForSlot(slot);
+        if (!url) {
+          if (isPreview && soundKey === 'custom') {
+            showToast('音声ファイルを選択してください');
+          }
+          return;
+        }
+
+        if (isPreview && state.timer.previewingSlot === slot) {
+          stopAllSoundPreviews();
+          return;
+        }
+
+        stopAllSoundPreviews();
+        audioEl.src = url;
+        audioEl.currentTime = 0;
+
+        if (isPreview) {
+          state.timer.previewingSlot = slot;
+          updatePreviewButtonIcons();
+          audioEl.onended = () => {
+            if (state.timer.previewingSlot === slot) {
+              state.timer.previewingSlot = null;
+              updatePreviewButtonIcons();
+            }
+          };
+        }
+
+        const playPromise = audioEl.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {
+            if (isPreview) {
+              state.timer.previewingSlot = null;
+              updatePreviewButtonIcons();
+              showToast('音声を再生できませんでした');
+            }
+          });
+        }
+      }
+
+      // 終了音をユーザー操作時に事前プライム（モバイル自動再生制限の緩和）
+      function primeEndAudioElement() {
+        const url = getSoundUrlForSlot('end');
+        if (!url || !els.endAudioEl) return;
+        try {
+          els.endAudioEl.src = url;
+          els.endAudioEl.load();
+        } catch (_) {}
+      }
+
+      // --- タイマー操作 ---
+      function setTimerDurationMinutes(mins) {
+        if (state.timer.isRunning) {
+          pauseTimer();
+        }
+        const safeMins = Math.max(1, Math.min(180, mins));
+        state.timer.totalSeconds = safeMins * 60;
+        state.timer.remainingSeconds = safeMins * 60;
+        state.timer.hasStartedOnce = false;
+        renderTimerUI();
+      }
+
+      function adjustTimerMinutes(deltaMins) {
+        if (state.timer.isRunning) return;
+        const currentMins = Math.max(1, Math.round(state.timer.remainingSeconds / 60));
+        setTimerDurationMinutes(currentMins + deltaMins);
+      }
+
+      function startTimer() {
+        if (state.timer.isRunning) return;
+        if (state.timer.remainingSeconds <= 0) {
+          state.timer.remainingSeconds = state.timer.totalSeconds;
+        }
+
+        stopAllSoundPreviews();
+        primeEndAudioElement();
+
+        if (!state.timer.hasStartedOnce) {
+          playTimerSound('start', false);
+          state.timer.hasStartedOnce = true;
+        }
+
+        state.timer.isRunning = true;
+        state.timer.intervalId = setInterval(() => {
+          state.timer.remainingSeconds -= 1;
+          if (state.timer.remainingSeconds <= 0) {
+            state.timer.remainingSeconds = 0;
+            completeTimer();
+          } else {
+            renderTimerUI();
+          }
+        }, 1000);
+
+        renderTimerUI();
+      }
+
+      function pauseTimer() {
+        if (!state.timer.isRunning) return;
+        state.timer.isRunning = false;
+        if (state.timer.intervalId) {
+          clearInterval(state.timer.intervalId);
+          state.timer.intervalId = null;
+        }
+        renderTimerUI();
+      }
+
+      function resetTimer() {
+        pauseTimer();
+        stopAllSoundPreviews();
+        state.timer.remainingSeconds = state.timer.totalSeconds;
+        state.timer.hasStartedOnce = false;
+        renderTimerUI();
+      }
+
+      function completeTimer() {
+        pauseTimer();
+        state.timer.hasStartedOnce = false;
+        renderTimerUI();
+        playTimerSound('end', false);
+        const label = state.timer.targetTitle ? `「${state.timer.targetTitle}」の` : '';
+        showToast(`${label}タイマーが終了しました`);
+      }
+
+      function launchTimerForItem(title, timeMemo = '') {
+        state.timer.targetTitle = title;
+        const parsedMins = extractMinutesFromText(timeMemo);
+        if (parsedMins) {
+          setTimerDurationMinutes(parsedMins);
+        } else if (!state.timer.isRunning) {
+          resetTimer();
+        }
+        switchTab('timer');
+      }
+
+      // --- タブ＆表示切替 ---
+      function switchTab(tabName) {
+        const changed = state.activeTab !== tabName;
+        state.activeTab = tabName;
+        renderAll();
+        if (changed) {
+          if (tabName === 'timer') {
+            triggerFade(els.timerView);
+            triggerFade(els.timerSubBar, true);
+          } else {
+            triggerFade(els.taskListContainer);
+            if (tabName === 'date') triggerFade(els.dateSubBar, true);
+            if (tabName === 'inbox') triggerFade(els.inboxSubBar, true);
+            if (tabName === 'timetable') triggerFade(els.timetableSubBar, true);
+          }
+        }
+      }
+
+      // --- カレンダー描画 ---
+      function getWeekDatesForSelected() {
+        const sel = parseDateKey(state.selectedDate);
+        const dayOfWeek = sel.getDay();
+        const startOfWeek = new Date(sel);
+        startOfWeek.setDate(sel.getDate() - dayOfWeek);
+        const dates = [];
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(startOfWeek);
+          d.setDate(startOfWeek.getDate() + i);
+          dates.push(d);
+        }
+        return dates;
+      }
+
+      function renderCalendar() {
+        els.currentMonthLabel.textContent = `${state.viewYear}年 ${state.viewMonth + 1}月`;
+        els.calModeText.textContent = state.calMode === 'month' ? '週表示' : '月表示';
+
+        // 日付ごとのタスク集計マップ
+        const dateStats = new Map();
+        for (const t of state.tasks) {
+          if (!t.date) continue;
+          if (!dateStats.has(t.date)) {
+            dateStats.set(t.date, { totalTodos: 0, doneTodos: 0, events: 0 });
+          }
+          const stat = dateStats.get(t.date);
+          if (t.type === 'event') {
+            stat.events += 1;
+          } else {
+            stat.totalTodos += 1;
+            if (t.completed) stat.doneTodos += 1;
+          }
+        }
+
+        // 曜日ごとの時間割有無
+        const timetableDays = new Set(state.timetable.map((item) => item.dayOfWeek));
+
+        let cells = [];
+        if (state.calMode === 'week') {
+          cells = getWeekDatesForSelected().map((d) => ({
+            dateObj: d,
+            inCurrentMonth: d.getMonth() === state.viewMonth
+          }));
+        } else {
+          const firstDay = new Date(state.viewYear, state.viewMonth, 1);
+          const startWeekday = firstDay.getDay();
+          const daysInMonth = new Date(state.viewYear, state.viewMonth + 1, 0).getDate();
+
+          // 前月分パディング
+          for (let i = startWeekday - 1; i >= 0; i--) {
+            const d = new Date(state.viewYear, state.viewMonth, -i);
+            cells.push({ dateObj: d, inCurrentMonth: false });
+          }
+          // 当月分
+          for (let day = 1; day <= daysInMonth; day++) {
+            cells.push({
+              dateObj: new Date(state.viewYear, state.viewMonth, day),
+              inCurrentMonth: true
+            });
+          }
+          // 次月分パディング（7の倍数まで）
+          let nextDay = 1;
+          while (cells.length % 7 !== 0) {
+            cells.push({
+              dateObj: new Date(state.viewYear, state.viewMonth + 1, nextDay++),
+              inCurrentMonth: false
+            });
+          }
+        }
+
+        els.calendarGrid.innerHTML = cells.map(({ dateObj, inCurrentMonth }) => {
+          const key = formatDateKey(dateObj);
+          const isSelected = key === state.selectedDate;
+          const isToday = key === todayStr;
+          const dow = dateObj.getDay();
+          const stat = dateStats.get(key);
+          const hasTimetable = timetableDays.has(dow);
+
+          let numColor = inCurrentMonth ? 'text-ink-900' : 'text-ink-300';
+          if (inCurrentMonth && !isSelected) {
+            if (dow === 0) numColor = 'text-rose-500';
+            if (dow === 6) numColor = 'text-sky-600';
+          }
+
+          let circleClass = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition ';
+          if (isSelected) {
+            circleClass += 'bg-ink-900 text-white shadow-xs';
+          } else if (isToday) {
+            circleClass += 'bg-ink-100 ring-1 ring-ink-900 ' + numColor;
+          } else {
+            circleClass += 'hover:bg-ink-100 ' + numColor;
+          }
+
+          // ドットインジケーター
+          let dotsHTML = '';
+          if (stat && stat.totalTodos > 0) {
+            if (stat.doneTodos === stat.totalTodos) {
+              dotsHTML += '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>';
+            } else {
+              dotsHTML += `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-ink-900' : 'bg-ink-800'}"></span>`;
+            }
+          }
+          if (stat && stat.events > 0) {
+            dotsHTML += '<span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>';
+          } else if (hasTimetable && inCurrentMonth) {
+            dotsHTML += '<span class="w-1 h-1 rounded-full bg-amber-400"></span>';
+          }
+
+          return `
+            <button type="button" data-date="${key}" class="cal-day-btn flex flex-col items-center justify-center py-1 rounded-xl active:scale-95 transition">
+              <span class="${circleClass}">${dateObj.getDate()}</span>
+              <span class="h-2 flex items-center justify-center gap-0.5 mt-0.5">${dotsHTML}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // --- タスクリスト描画 ---
+      function renderTaskRowHTML(item, options = {}) {
+        const isEvent = item.type === 'event';
+        const isCompleted = !isEvent && Boolean(item.completed);
+
+        const leftControlHTML = isEvent
+          ? `<div class="w-6 h-6 rounded-lg bg-sky-50 border border-sky-200 text-sky-600 flex items-center justify-center shrink-0" title="予定">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>`
+          : `<button type="button" data-action="toggle" data-id="${item.id}" aria-label="${isCompleted ? '未完了に戻す' : '完了にする'}" class="check-circle w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 ${isCompleted ? 'bg-ink-900 border-ink-900 text-white' : 'border-ink-300 hover:border-ink-900 bg-white'}">
+              ${isCompleted ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+            </button>`;
+
+        const typeBadgeHTML = isEvent
+          ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200 shrink-0">予定</span>'
+          : '';
+
+        const timeBadgeHTML = item.time
+          ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-ink-100 text-ink-600 tabular-nums shrink-0">${escapeHTML(item.time)}</span>`
+          : '';
+
+        const assignBtnHTML = options.showTodayAssign
+          ? `<button type="button" data-action="assign-today" data-id="${item.id}" class="px-2 py-1 rounded-lg bg-ink-100 hover:bg-ink-900 hover:text-white text-ink-800 text-[10px] font-bold whitespace-nowrap transition shrink-0">今日やる</button>`
+          : '';
+
+        return `
+          <div class="task-row px-3.5 py-3.5 flex items-center gap-3 bg-white" data-row-id="${item.id}">
+            ${leftControlHTML}
+            <div class="flex-1 min-w-0 cursor-pointer" data-action="edit" data-id="${item.id}">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${typeBadgeHTML}
+                ${getTagBadgeHTML(item.tag)}
+                ${timeBadgeHTML}
+              </div>
+              <p class="text-sm font-medium leading-snug break-words transition-colors duration-300 ${isCompleted ? 'line-through text-ink-400' : 'text-ink-900'} ${typeBadgeHTML || item.tag || item.time ? 'mt-0.5' : ''}">
+                ${escapeHTML(item.title)}
+              </p>
+              ${item.note ? `<p class="text-[11px] text-ink-400 truncate mt-0.5">${escapeHTML(item.note)}</p>` : ''}
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              ${assignBtnHTML}
+              <button type="button" data-action="timer" data-id="${item.id}" title="タイマーで開始" aria-label="タイマーで開始" class="w-8 h-8 rounded-lg text-ink-400 hover:text-ink-900 hover:bg-ink-100 flex items-center justify-center transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </button>
+              <button type="button" data-action="delete" data-id="${item.id}" title="削除" aria-label="削除" class="w-8 h-8 rounded-lg text-ink-300 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderDateList() {
+        const selectedDateObj = parseDateKey(state.selectedDate);
+        const dow = selectedDateObj.getDay();
+
+        const dayTimetable = state.timetable
+          .filter((tt) => tt.dayOfWeek === dow)
+          .sort((a, b) => a.startTime.localeCompare(b.startTime));
+
+        let dayItems = state.tasks.filter((t) => t.date === state.selectedDate);
+        if (state.hideCompleted) {
+          dayItems = dayItems.filter((t) => t.type === 'event' || !t.completed);
+        }
+
+        // 時間メモがあるものを優先しつつ追加順を維持
+        dayItems.sort((a, b) => {
+          if (a.time && !b.time) return -1;
+          if (!a.time && b.time) return 1;
+          if (a.time && b.time) return a.time.localeCompare(b.time);
+          return 0;
+        });
+
+        let html = '';
+
+        // 該当曜日の時間割セクション
+        if (dayTimetable.length > 0) {
+          html += `
+            <div class="bg-amber-50/60 px-3.5 py-2 border-b border-amber-100">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-bold text-amber-800">${WEEKDAY_NAMES[dow]}曜日の時間割</span>
+                <button type="button" data-action="goto-timetable" class="text-[10px] font-semibold text-amber-700 hover:underline">編集</button>
+              </div>
+              <div class="space-y-1.5">
+                ${dayTimetable.map((tt) => `
+                  <div class="flex items-center justify-between gap-2 bg-white/90 border border-amber-200/70 rounded-xl px-2.5 py-1.5">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="text-[11px] font-bold text-amber-800 tabular-nums shrink-0">${escapeHTML(tt.startTime)}-${escapeHTML(tt.endTime)}</span>
+                      ${getTagBadgeHTML(tt.tag)}
+                      <span class="text-xs font-semibold text-ink-900 truncate">${escapeHTML(tt.title)}</span>
+                    </div>
+                    <button type="button" data-action="tt-timer" data-tt-id="${tt.id}" title="タイマーで開始" class="w-7 h-7 rounded-lg text-ink-400 hover:text-ink-900 hover:bg-ink-100 flex items-center justify-center shrink-0 transition">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        if (dayItems.length === 0 && dayTimetable.length === 0) {
+          html += `
+            <div class="py-14 px-6 text-center">
+              <p class="text-sm font-semibold text-ink-400">${formatShortDateJP(state.selectedDate)} の予定・TODOはありません</p>
+              <p class="text-xs text-ink-400 mt-1">下の入力バーから新しい項目を追加できます</p>
+            </div>
+          `;
+        } else if (dayItems.length === 0) {
+          html += `
+            <div class="py-8 px-6 text-center">
+              <p class="text-xs font-medium text-ink-400">表示中のTODO・予定はありません</p>
+            </div>
+          `;
+        } else {
+          html += dayItems.map((item) => renderTaskRowHTML(item)).join('');
+        }
+
+        els.taskListContainer.innerHTML = html;
+      }
+
+      function renderInboxList() {
+        let inboxItems = state.tasks.filter((t) => !t.date);
+        if (state.hideCompleted) {
+          inboxItems = inboxItems.filter((t) => t.type === 'event' || !t.completed);
+        }
+
+        if (inboxItems.length === 0) {
+          els.taskListContainer.innerHTML = `
+            <div class="py-14 px-6 text-center">
+              <p class="text-sm font-semibold text-ink-400">「いつかやる」リストは空です</p>
+              <p class="text-xs text-ink-400 mt-1">日付が決まっていないタスクをここにストックできます</p>
+            </div>
+          `;
+          return;
+        }
+
+        els.taskListContainer.innerHTML = inboxItems
+          .map((item) => renderTaskRowHTML(item, { showTodayAssign: true }))
+          .join('');
+      }
+
+      function renderTimetableList() {
+        // 曜日ピルバー描画
+        els.timetableWeekdayBar.innerHTML = WEEKDAY_ORDER.map((dow) => {
+          const isSelected = state.selectedTimetableDay === dow;
+          const count = state.timetable.filter((item) => item.dayOfWeek === dow).length;
+          return `
+            <button type="button" data-tt-day="${dow}" class="tt-day-btn py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition flex flex-col items-center justify-center ${isSelected ? 'bg-ink-900 text-white shadow-2xs' : 'bg-white text-ink-700 border border-ink-200 hover:bg-ink-100'}">
+              <span>${WEEKDAY_NAMES[dow]}</span>
+              <span class="w-1 h-1 rounded-full mt-0.5 ${count > 0 ? (isSelected ? 'bg-amber-400' : 'bg-ink-400') : 'bg-transparent'}"></span>
+            </button>
+          `;
+        }).join('');
+
+        els.timetableFormDayLabel.textContent = `${WEEKDAY_NAMES[state.selectedTimetableDay]}曜`;
+
+        const items = state.timetable
+          .filter((item) => item.dayOfWeek === state.selectedTimetableDay)
+          .sort((a, b) => a.startTime.localeCompare(b.startTime));
+
+        if (items.length === 0) {
+          els.taskListContainer.innerHTML = `
+            <div class="py-14 px-6 text-center">
+              <p class="text-sm font-semibold text-ink-400">${WEEKDAY_NAMES[state.selectedTimetableDay]}曜日の時間割はまだありません</p>
+              <p class="text-xs text-ink-400 mt-1">下のフォームから時間帯と科目・予定を登録できます</p>
+            </div>
+          `;
+          return;
+        }
+
+        els.taskListContainer.innerHTML = items.map((tt) => `
+          <div class="task-row px-3.5 py-3.5 flex items-center justify-between gap-3 bg-white" data-tt-row-id="${tt.id}">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="px-2.5 py-1.5 rounded-xl bg-ink-100 text-ink-900 text-xs font-bold tabular-nums text-center shrink-0">
+                <div>${escapeHTML(tt.startTime)}</div>
+                <div class="text-[10px] text-ink-400 leading-none my-0.5">|</div>
+                <div>${escapeHTML(tt.endTime)}</div>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  ${getTagBadgeHTML(tt.tag)}
+                </div>
+                <p class="text-sm font-bold text-ink-900 truncate">${escapeHTML(tt.title)}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-action="tt-timer" data-tt-id="${tt.id}" title="タイマーで開始" class="w-8 h-8 rounded-lg text-ink-400 hover:text-ink-900 hover:bg-ink-100 flex items-center justify-center transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </button>
+              <button type="button" data-action="tt-delete" data-tt-id="${tt.id}" title="削除" class="w-8 h-8 rounded-lg text-ink-300 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // --- タイマーUI＆サウンドUI更新 ---
+      function renderSoundControls() {
+        els.startSoundSelect.value = state.timer.startSound;
+        els.endSoundSelect.value = state.timer.endSound;
+
+        if (state.timer.startSound === 'custom' || state.timer.customStartName) {
+          els.startCustomFileRow.classList.remove('hidden');
+          els.startCustomFileName.textContent = state.timer.customStartName || 'ファイル未選択';
+        } else {
+          els.startCustomFileRow.classList.add('hidden');
+        }
+
+        if (state.timer.endSound === 'custom' || state.timer.customEndName) {
+          els.endCustomFileRow.classList.remove('hidden');
+          els.endCustomFileName.textContent = state.timer.customEndName || 'ファイル未選択';
+        } else {
+          els.endCustomFileRow.classList.add('hidden');
+        }
+
+        updatePreviewButtonIcons();
+      }
+
+      function renderTimerUI() {
+        const formatted = formatSeconds(state.timer.remainingSeconds);
+        els.timerDisplay.textContent = formatted;
+        els.timerStatusBadge.textContent = formatted;
+
+        if (state.timer.isRunning || state.timer.remainingSeconds < state.timer.totalSeconds) {
+          els.timerStatusBadge.classList.remove('hidden');
+        } else {
+          els.timerStatusBadge.classList.add('hidden');
+        }
+
+        // 円形リングの進捗計算
+        const ratio = state.timer.totalSeconds > 0
+          ? Math.max(0, Math.min(1, state.timer.remainingSeconds / state.timer.totalSeconds))
+          : 0;
+        const offset = RING_CIRCUMFERENCE * (1 - ratio);
+        els.timerProgressRing.style.strokeDasharray = String(RING_CIRCUMFERENCE);
+        els.timerProgressRing.style.strokeDashoffset = String(offset);
+
+        // 状態ラベル＆スタートボタン切替
+        if (state.timer.isRunning) {
+          els.timerStateLabel.textContent = '計測中';
+          els.timerStartPauseText.textContent = '一時停止';
+          els.timerPlayIcon.classList.add('hidden');
+          els.timerPauseIcon.classList.remove('hidden');
+        } else {
+          els.timerStateLabel.textContent = state.timer.remainingSeconds < state.timer.totalSeconds && state.timer.remainingSeconds > 0 ? '一時停止中' : '待機中';
+          els.timerStartPauseText.textContent = 'スタート';
+          els.timerPlayIcon.classList.remove('hidden');
+          els.timerPauseIcon.classList.add('hidden');
+        }
+
+        // 対象タスク表示
+        if (state.timer.targetTitle) {
+          els.timerTargetTitle.textContent = state.timer.targetTitle;
+          els.clearTimerTargetBtn.classList.remove('hidden');
+        } else {
+          els.timerTargetTitle.textContent = 'フリータイマー（タスク未選択）';
+          els.clearTimerTargetBtn.classList.add('hidden');
+        }
+
+        // プリセットボタンのアクティブ状態
+        const currentMins = Math.round(state.timer.totalSeconds / 60);
+        els.timerPresetBtns.forEach((btn) => {
+          const m = Number(btn.dataset.mins);
+          if (m === currentMins) {
+            btn.classList.add('bg-ink-900', 'text-white');
+            btn.classList.remove('bg-ink-100', 'text-ink-800');
+          } else {
+            btn.classList.remove('bg-ink-900', 'text-white');
+            btn.classList.add('bg-ink-100', 'text-ink-800');
+          }
+        });
+      }
+
+      // --- 全体UI更新 ---
+      function renderAll() {
+        renderCalendar();
+
+        // タブラベル＆バッジ更新
+        els.selectedDateLabel.textContent = formatShortDateJP(state.selectedDate);
+        const allDateItems = state.tasks.filter((t) => t.date === state.selectedDate);
+        const uncompletedDateItems = allDateItems.filter((t) => t.type === 'event' || !t.completed);
+        els.dateTaskCountBadge.textContent = String(uncompletedDateItems.length);
+
+        const uncompletedInboxItems = state.tasks.filter((t) => !t.date && (t.type === 'event' || !t.completed));
+        els.inboxCountBadge.textContent = String(uncompletedInboxItems.length);
+
+        // 進捗バー（選択日のTODOのみ対象）
+        const dateTodos = allDateItems.filter((t) => t.type !== 'event');
+        const doneDateTodos = dateTodos.filter((t) => t.completed);
+        const uncompletedDateTodos = dateTodos.filter((t) => !t.completed);
+        const pct = dateTodos.length > 0 ? Math.round((doneDateTodos.length / dateTodos.length) * 100) : 0;
+        els.progressBarFill.style.width = `${pct}%`;
+        els.progressText.textContent = `${pct}%`;
+
+        // 未完了繰り越しボタン
+        if (uncompletedDateTodos.length > 0) {
+          els.carryOverBtn.classList.remove('hidden');
+        } else {
+          els.carryOverBtn.classList.add('hidden');
+        }
+
+        // 完了済み表示切替ボタン文言
+        const hideLabel = state.hideCompleted ? '完了済みを表示' : '完了済みを隠す';
+        els.toggleCompletedBtn.textContent = hideLabel;
+        els.toggleCompletedInboxBtn.textContent = hideLabel;
+
+        // タブピルのスタイル統一（太字固定でサイズ変化防止）
+        const tabConfigs = [
+          { btn: els.tabDateBtn, key: 'date' },
+          { btn: els.tabInboxBtn, key: 'inbox' },
+          { btn: els.tabTimetableBtn, key: 'timetable' },
+          { btn: els.tabTimerBtn, key: 'timer' }
+        ];
+        tabConfigs.forEach(({ btn, key }) => {
+          if (state.activeTab === key) {
+            btn.classList.add('bg-white', 'text-ink-900', 'shadow-sm');
+            btn.classList.remove('text-ink-600');
+          } else {
+            btn.classList.remove('bg-white', 'text-ink-900', 'shadow-sm');
+            btn.classList.add('text-ink-600');
+          }
+        });
+
+        // サブバー＆メインコンテンツ＆ボトム入力バー表示切替
+        els.dateSubBar.classList.toggle('hidden', state.activeTab !== 'date');
+        els.inboxSubBar.classList.toggle('hidden', state.activeTab !== 'inbox');
+        els.timetableSubBar.classList.toggle('hidden', state.activeTab !== 'timetable');
+        els.timerSubBar.classList.toggle('hidden', state.activeTab !== 'timer');
+
+        if (state.activeTab === 'timer') {
+          els.taskListContainer.classList.add('hidden');
+          els.timerView.classList.remove('hidden');
+          els.bottomFooter.classList.add('hidden');
+          renderTimerUI();
+          renderSoundControls();
+        } else {
+          els.timerView.classList.add('hidden');
+          els.taskListContainer.classList.remove('hidden');
+          els.bottomFooter.classList.remove('hidden');
+
+          if (state.activeTab === 'timetable') {
+            els.quickAddForm.classList.add('hidden');
+            els.timetableAddForm.classList.remove('hidden');
+            renderTimetableList();
+          } else {
+            els.timetableAddForm.classList.add('hidden');
+            els.quickAddForm.classList.remove('hidden');
+            updateQuickInputUI();
+            if (state.activeTab === 'date') {
+              renderDateList();
+            } else {
+              renderInboxList();
+            }
+          }
+        }
+      }
+
+      function updateQuickInputUI() {
+        // TODO / 予定 ボタン切替
+        if (state.quickType === 'todo') {
+          els.typeTodoBtn.classList.add('bg-ink-900', 'text-white');
+          els.typeTodoBtn.classList.remove('text-ink-600');
+          els.typeEventBtn.classList.remove('bg-ink-900', 'text-white');
+          els.typeEventBtn.classList.add('text-ink-600');
+        } else {
+          els.typeEventBtn.classList.add('bg-ink-900', 'text-white');
+          els.typeEventBtn.classList.remove('text-ink-600');
+          els.typeTodoBtn.classList.remove('bg-ink-900', 'text-white');
+          els.typeTodoBtn.classList.add('text-ink-600');
+        }
+
+        // 日付未定トグルボタン
+        const effectiveInbox = state.activeTab === 'inbox' || state.quickToInbox;
+        if (effectiveInbox) {
+          els.quickInboxToggle.classList.add('bg-ink-900', 'text-white', 'border-ink-900');
+          els.quickInboxToggle.classList.remove('bg-white', 'text-ink-700', 'border-ink-200');
+        } else {
+          els.quickInboxToggle.classList.remove('bg-ink-900', 'text-white', 'border-ink-900');
+          els.quickInboxToggle.classList.add('bg-white', 'text-ink-700', 'border-ink-200');
+        }
+
+        // プレースホルダー更新
+        const typeText = state.quickType === 'event' ? '予定' : 'TODO';
+        if (effectiveInbox) {
+          els.quickTaskInput.placeholder = `「いつかやる」に${typeText}を追加...`;
+        } else {
+          els.quickTaskInput.placeholder = `${formatShortDateJP(state.selectedDate)} に${typeText}を追加...`;
+        }
+      }
+
+      // --- イベント登録 ---
+      // カレンダー操作
+      els.prevPeriodBtn.addEventListener('click', () => {
+        if (state.calMode === 'week') {
+          state.selectedDate = addDaysToDateKey(state.selectedDate, -7);
+          const d = parseDateKey(state.selectedDate);
+          state.viewYear = d.getFullYear();
+          state.viewMonth = d.getMonth();
+        } else {
+          state.viewMonth -= 1;
+          if (state.viewMonth < 0) {
+            state.viewMonth = 11;
+            state.viewYear -= 1;
+          }
+        }
+        renderAll();
+        triggerFade(els.calendarGrid, true);
+        if (state.calMode === 'week') triggerFade(els.taskListContainer);
+      });
+
+      els.nextPeriodBtn.addEventListener('click', () => {
+        if (state.calMode === 'week') {
+          state.selectedDate = addDaysToDateKey(state.selectedDate, 7);
+          const d = parseDateKey(state.selectedDate);
+          state.viewYear = d.getFullYear();
+          state.viewMonth = d.getMonth();
+        } else {
+          state.viewMonth += 1;
+          if (state.viewMonth > 11) {
+            state.viewMonth = 0;
+            state.viewYear += 1;
+          }
+        }
+        renderAll();
+        triggerFade(els.calendarGrid, true);
+        if (state.calMode === 'week') triggerFade(els.taskListContainer);
+      });
+
+      els.todayBtn.addEventListener('click', () => {
+        const now = new Date();
+        state.selectedDate = formatDateKey(now);
+        state.viewYear = now.getFullYear();
+        state.viewMonth = now.getMonth();
+        if (state.activeTab === 'timer' || state.activeTab === 'timetable') {
+          state.activeTab = 'date';
+        }
+        renderAll();
+        triggerFade(els.calendarGrid, true);
+        triggerFade(els.taskListContainer);
+      });
+
+      els.toggleCalModeBtn.addEventListener('click', () => {
+        state.calMode = state.calMode === 'month' ? 'week' : 'month';
+        renderCalendar();
+        triggerFade(els.calendarGrid, true);
+      });
+
+      // カレンダー日付タップ
+      els.calendarGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('.cal-day-btn');
+        if (!btn) return;
+        const dateKey = btn.dataset.date;
+        if (!dateKey) return;
+        const dateChanged = state.selectedDate !== dateKey || state.activeTab !== 'date';
+        state.selectedDate = dateKey;
+        const d = parseDateKey(dateKey);
+        state.viewYear = d.getFullYear();
+        state.viewMonth = d.getMonth();
+        if (state.activeTab !== 'date') {
+          state.activeTab = 'date';
+        }
+        renderAll();
+        if (dateChanged) {
+          triggerFade(els.taskListContainer);
+        }
+      });
+
+      // カレンダー左右スワイプ
+      let touchStartX = 0;
+      let touchStartY = 0;
+      els.calendarContainer.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      els.calendarContainer.addEventListener('touchend', (e) => {
+        if (e.changedTouches.length === 1) {
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+            if (dx < 0) {
+              els.nextPeriodBtn.click();
+            } else {
+              els.prevPeriodBtn.click();
+            }
+          }
+        }
+      }, { passive: true });
+
+      // タブ切替
+      els.tabDateBtn.addEventListener('click', () => switchTab('date'));
+      els.tabInboxBtn.addEventListener('click', () => switchTab('inbox'));
+      els.tabTimetableBtn.addEventListener('click', () => switchTab('timetable'));
+      els.tabTimerBtn.addEventListener('click', () => switchTab('timer'));
+
+      // 完了済み表示フィルタ
+      const handleToggleCompleted = () => {
+        state.hideCompleted = !state.hideCompleted;
+        renderAll();
+        triggerFade(els.taskListContainer, true);
+      };
+      els.toggleCompletedBtn.addEventListener('click', handleToggleCompleted);
+      els.toggleCompletedInboxBtn.addEventListener('click', handleToggleCompleted);
+
+      // 未完了を明日へ繰り越し
+      els.carryOverBtn.addEventListener('click', () => {
+        const nextDayStr = addDaysToDateKey(state.selectedDate, 1);
+        let movedCount = 0;
+        state.tasks.forEach((t) => {
+          if (t.date === state.selectedDate && t.type !== 'event' && !t.completed) {
+            t.date = nextDayStr;
+            movedCount += 1;
+          }
+        });
+        if (movedCount > 0) {
+          saveTasks();
+          renderAll();
+          triggerFade(els.taskListContainer, true);
+          showToast(`${movedCount}件のTODOを翌日に移動しました`);
+        }
+      });
+
+      // 時間割曜日セレクター
+      els.timetableWeekdayBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.tt-day-btn');
+        if (!btn) return;
+        state.selectedTimetableDay = Number(btn.dataset.ttDay);
+        renderTimetableList();
+        triggerFade(els.taskListContainer);
+      });
+
+      // タスクリスト＆時間割リストの委譲クリックイベント
+      els.taskListContainer.addEventListener('click', (e) => {
+        const actionEl = e.target.closest('[data-action]');
+        if (!actionEl) return;
+        const action = actionEl.dataset.action;
+
+        if (action === 'goto-timetable') {
+          state.selectedTimetableDay = parseDateKey(state.selectedDate).getDay();
+          switchTab('timetable');
+          return;
+        }
+
+        if (action === 'tt-timer') {
+          const ttId = actionEl.dataset.ttId;
+          const ttItem = state.timetable.find((item) => item.id === ttId);
+          if (ttItem) {
+            launchTimerForItem(ttItem.title, `${ttItem.startTime}-${ttItem.endTime}`);
+          }
+          return;
+        }
+
+        if (action === 'tt-delete') {
+          const ttId = actionEl.dataset.ttId;
+          const idx = state.timetable.findIndex((item) => item.id === ttId);
+          if (idx !== -1) {
+            const rowEl = els.taskListContainer.querySelector(`[data-tt-row-id="${ttId}"]`);
+            if (rowEl) rowEl.classList.add('is-removing');
+            setTimeout(() => {
+              const currentIdx = state.timetable.findIndex((item) => item.id === ttId);
+              if (currentIdx === -1) return;
+              const [removed] = state.timetable.splice(currentIdx, 1);
+              saveTimetable();
+              renderAll();
+              showToast(`「${removed.title}」を削除しました`, '元に戻す', () => {
+                state.timetable.push(removed);
+                saveTimetable();
+                renderAll();
+                triggerFade(els.taskListContainer, true);
+              });
+            }, rowEl ? 250 : 0);
+          }
+          return;
+        }
+
+        const taskId = actionEl.dataset.id;
+        const taskIndex = state.tasks.findIndex((t) => t.id === taskId);
+        if (taskIndex === -1) return;
+        const task = state.tasks[taskIndex];
+
+        if (action === 'toggle') {
+          task.completed = !task.completed;
+          saveTasks();
+          renderAll();
+        } else if (action === 'assign-today') {
+          const rowEl = els.taskListContainer.querySelector(`[data-row-id="${taskId}"]`);
+          if (rowEl) rowEl.classList.add('is-removing');
+          setTimeout(() => {
+            task.date = todayStr;
+            saveTasks();
+            renderAll();
+            showToast(`「${task.title}」を今日に設定しました`);
+          }, rowEl ? 240 : 0);
+        } else if (action === 'timer') {
+          launchTimerForItem(task.title, task.time);
+        } else if (action === 'delete') {
+          const rowEl = els.taskListContainer.querySelector(`[data-row-id="${taskId}"]`);
+          if (rowEl) rowEl.classList.add('is-removing');
+          setTimeout(() => {
+            const currentIdx = state.tasks.findIndex((t) => t.id === taskId);
+            if (currentIdx === -1) return;
+            const [removed] = state.tasks.splice(currentIdx, 1);
+            saveTasks();
+            renderAll();
+            showToast(`「${removed.title}」を削除しました`, '元に戻す', () => {
+              state.tasks.splice(currentIdx, 0, removed);
+              saveTasks();
+              renderAll();
+              triggerFade(els.taskListContainer, true);
+            });
+          }, rowEl ? 250 : 0);
+        } else if (action === 'edit') {
+          openEditModal(task);
+        }
+      });
+
+      // クイック追加フォーム操作
+      els.typeTodoBtn.addEventListener('click', () => {
+        state.quickType = 'todo';
+        updateQuickInputUI();
+      });
+
+      els.typeEventBtn.addEventListener('click', () => {
+        state.quickType = 'event';
+        updateQuickInputUI();
+      });
+
+      els.toggleOptionsBtn.addEventListener('click', () => {
+        const willOpen = els.quickOptionsPanel.classList.contains('hidden');
+        els.quickOptionsPanel.classList.toggle('hidden');
+        if (willOpen) {
+          triggerFade(els.quickOptionsPanel);
+        }
+      });
+
+      els.tagSelectBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.quickTag = btn.dataset.tag || '';
+          els.tagSelectBtns.forEach((b) => {
+            if ((b.dataset.tag || '') === state.quickTag) {
+              b.classList.add('bg-ink-900', 'text-white');
+              b.classList.remove('bg-ink-100', 'text-ink-800');
+            } else {
+              b.classList.remove('bg-ink-900', 'text-white');
+              b.classList.add('bg-ink-100', 'text-ink-800');
+            }
+          });
+        });
+      });
+
+      els.quickInboxToggle.addEventListener('click', () => {
+        state.quickToInbox = !state.quickToInbox;
+        updateQuickInputUI();
+      });
+
+      els.quickAddForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = els.quickTaskInput.value.trim();
+        if (!title) return;
+
+        const targetDate = (state.activeTab === 'inbox' || state.quickToInbox) ? null : state.selectedDate;
+        const newItem = {
+          id: generateId('task'),
+          type: state.quickType,
+          title,
+          date: targetDate,
+          time: els.quickTimeInput.value.trim(),
+          tag: state.quickTag,
+          note: '',
+          completed: false,
+          createdAt: Date.now()
+        };
+
+        state.tasks.unshift(newItem);
+        saveTasks();
+
+        els.quickTaskInput.value = '';
+        els.quickTimeInput.value = '';
+        state.quickToInbox = false;
+        renderAll();
+      });
+
+      // 時間割追加フォーム
+      els.timetableAddForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = els.ttTitleInput.value.trim();
+        if (!title) return;
+
+        const newEntry = {
+          id: generateId('tt'),
+          dayOfWeek: state.selectedTimetableDay,
+          startTime: els.ttStartTimeInput.value || '09:00',
+          endTime: els.ttEndTimeInput.value || '10:00',
+          tag: els.ttTagInput.value || '',
+          title
+        };
+
+        state.timetable.push(newEntry);
+        saveTimetable();
+        els.ttTitleInput.value = '';
+        renderAll();
+        showToast(`${WEEKDAY_NAMES[state.selectedTimetableDay]}曜の時間割に登録しました`);
+      });
+
+      // --- 編集モーダル ---
+      function openEditModal(task) {
+        els.editTaskId.value = task.id;
+        els.editTitleInput.value = task.title;
+        els.editDateInput.value = task.date || '';
+        els.editTimeInput.value = task.time || '';
+        els.editTagInput.value = task.tag || '';
+        els.editNoteInput.value = task.note || '';
+
+        const typeRadios = document.querySelectorAll('input[name="editItemType"]');
+        typeRadios.forEach((r) => {
+          r.checked = r.value === (task.type || 'todo');
+        });
+
+        openModalWithFade(els.editModal);
+      }
+
+      function closeEditModal() {
+        closeModalWithFade(els.editModal);
+      }
+
+      els.closeEditModalBtn.addEventListener('click', closeEditModal);
+      els.editModal.addEventListener('click', (e) => {
+        if (e.target === els.editModal) closeEditModal();
+      });
+
+      els.editTaskForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = els.editTaskId.value;
+        const task = state.tasks.find((t) => t.id === id);
+        if (!task) return;
+
+        const selectedTypeRadio = document.querySelector('input[name="editItemType"]:checked');
+        task.type = selectedTypeRadio ? selectedTypeRadio.value : 'todo';
+        task.title = els.editTitleInput.value.trim() || task.title;
+        task.date = els.editDateInput.value ? els.editDateInput.value : null;
+        task.time = els.editTimeInput.value.trim();
+        task.tag = els.editTagInput.value;
+        task.note = els.editNoteInput.value.trim();
+
+        if (task.type === 'event') {
+          task.completed = false;
+        }
+
+        saveTasks();
+        closeEditModal();
+        renderAll();
+        showToast('変更を保存しました');
+      });
+
+      els.deleteTaskModalBtn.addEventListener('click', () => {
+        const id = els.editTaskId.value;
+        const idx = state.tasks.findIndex((t) => t.id === id);
+        if (idx !== -1) {
+          const [removed] = state.tasks.splice(idx, 1);
+          saveTasks();
+          closeEditModal();
+          renderAll();
+          showToast(`「${removed.title}」を削除しました`, '元に戻す', () => {
+            state.tasks.splice(idx, 0, removed);
+            saveTasks();
+            renderAll();
+          });
+        }
+      });
+
+      // --- タイマー＆サウンドイベント ---
+      els.timerMinusBtn.addEventListener('click', () => adjustTimerMinutes(-1));
+      els.timerPlusBtn.addEventListener('click', () => adjustTimerMinutes(1));
+
+      els.timerPresetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mins = Number(btn.dataset.mins);
+          if (mins > 0) setTimerDurationMinutes(mins);
+        });
+      });
+
+      els.timerStartPauseBtn.addEventListener('click', () => {
+        if (state.timer.isRunning) {
+          pauseTimer();
+        } else {
+          startTimer();
+        }
+      });
+
+      els.timerResetBtn.addEventListener('click', resetTimer);
+
+      els.clearTimerTargetBtn.addEventListener('click', () => {
+        state.timer.targetTitle = '';
+        renderTimerUI();
+      });
+
+      els.startSoundSelect.addEventListener('change', (e) => {
+        stopAllSoundPreviews();
+        state.timer.startSound = e.target.value;
+        saveSoundPrefs();
+        renderSoundControls();
+      });
+
+      els.endSoundSelect.addEventListener('change', (e) => {
+        stopAllSoundPreviews();
+        state.timer.endSound = e.target.value;
+        saveSoundPrefs();
+        renderSoundControls();
+      });
+
+      els.previewStartSoundBtn.addEventListener('click', () => playTimerSound('start', true));
+      els.previewEndSoundBtn.addEventListener('click', () => playTimerSound('end', true));
+
+      els.uploadStartSoundBtn.addEventListener('click', () => els.startSoundFileInput.click());
+      els.changeStartFileBtn.addEventListener('click', () => els.startSoundFileInput.click());
+      els.uploadEndSoundBtn.addEventListener('click', () => els.endSoundFileInput.click());
+      els.changeEndFileBtn.addEventListener('click', () => els.endSoundFileInput.click());
+
+      els.startSoundFileInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        stopAllSoundPreviews();
+        if (state.timer.customStartUrl) {
+          URL.revokeObjectURL(state.timer.customStartUrl);
+        }
+        state.timer.customStartName = file.name;
+        state.timer.customStartUrl = URL.createObjectURL(file);
+        state.timer.startSound = 'custom';
+        saveSoundPrefs();
+        renderSoundControls();
+        await saveCustomSoundToDB('start', file.name, file);
+        showToast(`開始音に「${file.name}」を設定しました`);
+        e.target.value = '';
+      });
+
+      els.endSoundFileInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        stopAllSoundPreviews();
+        if (state.timer.customEndUrl) {
+          URL.revokeObjectURL(state.timer.customEndUrl);
+        }
+        state.timer.customEndName = file.name;
+        state.timer.customEndUrl = URL.createObjectURL(file);
+        state.timer.endSound = 'custom';
+        saveSoundPrefs();
+        renderSoundControls();
+        await saveCustomSoundToDB('end', file.name, file);
+        showToast(`終了音に「${file.name}」を設定しました`);
+        e.target.value = '';
+      });
+
+      // --- 設定・データ管理モーダル ---
+      function resetAllDataConfirmState() {
+        state.resetConfirmPending = false;
+        if (state.resetConfirmTimerId) {
+          clearTimeout(state.resetConfirmTimerId);
+          state.resetConfirmTimerId = null;
+        }
+        els.resetAllDataBtn.textContent = 'すべてのデータを初期化（全削除）';
+      }
+
+      els.openSettingsBtn.addEventListener('click', () => {
+        resetAllDataConfirmState();
+        openModalWithFade(els.settingsModal);
+      });
+
+      els.closeSettingsModalBtn.addEventListener('click', () => {
+        closeModalWithFade(els.settingsModal, resetAllDataConfirmState);
+      });
+
+      els.settingsModal.addEventListener('click', (e) => {
+        if (e.target === els.settingsModal) {
+          closeModalWithFade(els.settingsModal, resetAllDataConfirmState);
+        }
+      });
+
+      els.exportJsonBtn.addEventListener('click', () => {
+        const payload = JSON.stringify({
+          app: 'MY',
+          exportedAt: new Date().toISOString(),
+          tasks: state.tasks,
+          timetable: state.timetable
+        }, null, 2);
+
+        const textarea = document.createElement('textarea');
+        textarea.value = payload;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('バックアップJSONをクリップボードにコピーしました');
+        } catch (_) {
+          showToast('コピーに失敗しました');
+        }
+        textarea.remove();
+      });
+
+      els.clearCompletedBtn.addEventListener('click', () => {
+        const beforeCount = state.tasks.length;
+        const backup = [...state.tasks];
+        state.tasks = state.tasks.filter((t) => t.type === 'event' || !t.completed);
+        const removedCount = beforeCount - state.tasks.length;
+        if (removedCount === 0) {
+          showToast('完了済みタスクはありません');
+          return;
+        }
+        saveTasks();
+        renderAll();
+        closeModalWithFade(els.settingsModal);
+        showToast(`${removedCount}件の完了済みタスクを削除しました`, '元に戻す', () => {
+          state.tasks = backup;
+          saveTasks();
+          renderAll();
+          triggerFade(els.taskListContainer, true);
+        });
+      });
+
+      els.resetAllDataBtn.addEventListener('click', async () => {
+        if (!state.resetConfirmPending) {
+          state.resetConfirmPending = true;
+          els.resetAllDataBtn.textContent = '本当によろしいですか？（もう一度タップで全削除）';
+          state.resetConfirmTimerId = setTimeout(resetAllDataConfirmState, 4000);
+          return;
+        }
+
+        resetAllDataConfirmState();
+        stopAllSoundPreviews();
+        pauseTimer();
+
+        state.tasks = [];
+        state.timetable = [];
+        state.timer.startSound = 'chime';
+        state.timer.endSound = 'bell';
+        state.timer.customStartName = '';
+        state.timer.customEndName = '';
+        state.timer.customStartUrl = '';
+        state.timer.customEndUrl = '';
+        state.timer.targetTitle = '';
+
+        try {
+          localStorage.removeItem(STORAGE_KEYS.TASKS);
+          localStorage.removeItem(STORAGE_KEYS.TIMETABLE);
+          localStorage.removeItem(STORAGE_KEYS.SOUND_PREFS);
+        } catch (_) {}
+        await clearCustomSoundsFromDB();
+
+        closeModalWithFade(els.settingsModal);
+        renderAll();
+        triggerFade(els.taskListContainer, true);
+        showToast('すべてのデータを初期化しました');
+      });
+
+      // --- 初期化実行 ---
+      runSplashScreen();
+      initPresetWavUrls();
+      loadTasks();
+      loadCustomSoundsFromDB();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
